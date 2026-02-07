@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meri Pyari Aviku</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    min-height:100vh;
+    background:#ffd6e5;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Playfair Display',serif;
+    overflow:hidden;
+    text-align:center;
+}
+
+/* Clouds */
+.cloud{
+    position:absolute;
+    width:220px;
+    height:70px;
+    background:linear-gradient(to bottom,#ffffff,#f2f2f2);
+    border-radius:60px;
+    animation:cloudMove 90s linear infinite;
+    opacity:0.95;
+}
+.cloud::before,.cloud::after{
+    content:"";
+    position:absolute;
+    background:inherit;
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    top:-55px;
+}
+.cloud::before{left:20px}
+.cloud::after{right:30px}
+
+@keyframes cloudMove{
+    from{transform:translateX(-40%)}
+    to{transform:translateX(120%)}
+}
+
+/* Floating hearts */
+.heart{
+    position:absolute;
+    font-size:22px;
+    animation:floatUp linear forwards;
+    opacity:0.85;
+}
+@keyframes floatUp{
+    from{transform:translateY(110vh);opacity:0}
+    20%{opacity:1}
+    to{transform:translateY(-15vh);opacity:0}
+}
+
+/* Card */
+.card{
+    width:90%;
+    max-width:420px;
+    padding:40px 25px;
+    background:#ffffff;
+    border-radius:30px;
+    box-shadow:0 30px 80px rgba(0,0,0,0.25);
+    position:relative;
+    z-index:2;
+}
+
+/* Slides */
+.slide{display:none;animation:fade 0.6s ease}
+.slide.active{display:block}
+@keyframes fade{
+    from{opacity:0;transform:translateY(10px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+/* Headings */
+.romantic{
+    font-family:'Poppins',sans-serif;
+    color:#ff3b8d;
+}
+
+/* Text */
+.name{font-size:40px;margin-bottom:18px}
+.text{font-size:18px;line-height:1.6;color:#4a2a33;margin:18px 0}
+.hint{font-size:13px;color:#b0b0b0;font-style:italic}
+.no-msg{margin-top:12px;font-size:15px;color:#c2185b}
+.emoji{font-size:54px;margin:12px 0}
+
+/* Shayari / custom text */
+.shayari, .custom{
+    font-family:'Poppins',sans-serif;
+    font-size:17px;
+    line-height:1.7;
+    color:#4a2a33;
+}
+
+/* GIF */
+.gif{
+    width:180px;
+    max-width:100%;
+    margin:15px auto;
+    border-radius:18px;
+}
+
+/* Buttons */
+.btns{
+    margin-top:25px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+}
+
+button{
+    padding:12px 22px;
+    border:none;
+    border-radius:25px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.yesBtn{
+    background:#ff5fa2;
+    color:white;
+}
+
+#noBtn{
+    background:#fff;
+    color:#999;
+    border:2px solid #eee;
+}
+</style>
+</head>
+
+<body>
+
+<div class="cloud" style="top:8%;left:-30%"></div>
+<div class="cloud" style="top:28%;left:-40%;animation-duration:120s"></div>
+
+<div class="card">
+
+<!-- Slide 1 -->
+<div class="slide active">
+    <div class="name romantic">Meri Pyari Aviku</div>
+    <div class="emoji">💓</div>
+    <div class="text">Will you be my Valentine??</div>
+    <div class="hint">(Shy nahi hona hai)</div>
+
+    <div class="btns">
+        <button class="yesBtn" onclick="nextSlide()">YOSS! 😚</button>
+        <button id="noBtn" onclick="runAway()">NOIII 😪</button>
+    </div>
+
+    <div id="noMsg" class="no-msg"></div>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide">
+    <video class="gif" autoplay muted loop playsinline>
+        <source src="VID-20260207-WA0001_1770418633718.mp4" type="video/mp4">
+    </video>
+
+    <div class="text romantic" style="font-size:20px">
+        I KNEW IT!!<br>
+        YOU'LL SAY YES<br><br>
+        I LOVE YOU SOO MUCHH!
+    </div>
+
+    <button class="yesBtn" onclick="nextSlide()">For You 💌 🫶</button>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide">
+    <img class="gif" src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+    <div class="shayari">
+        Resham, Malmal, Khaddar accha lagta hai<br>
+        Kuch bhi pehno tum accha lagta hai!!<br>
+        Yun hi acchi lagti rehna mujhko tum,<br>
+        Accha lagna tumpe accha lagta hai!!<br>
+        🫶🩷
+    </div>
+    <button class="yesBtn" onclick="nextSlide()">Click karo🩷</button>
+</div>
+
+<!-- Slide 4 -->
+<!-- Slide 4 -->
+<div class="slide">
+    <video class="gif" autoplay muted loop playsinline>
+        <source src="VID-20260207-WA0002.mp4" type="video/mp4">
+    </video>
+    <div class="emoji">💍</div>
+    <div class="custom romantic">
+        Meri Jaanu!❤️<br><br>
+        Having you in my life is such a blissful feeling. Completing our first year together, celebrating our first valentine's week, it all feels soo good. This was just a small attempt from my side jaanu, my love for ya is even more.
+    </div>
+</div>
+   
+
+</div>
+
+<script>
+let current=0;
+const slides=document.querySelectorAll('.slide');
+
+function nextSlide(){
+    slides[current].classList.remove('active');
+    current++;
+    if(current<slides.length){
+        slides[current].classList.add('active');
+        if(current === slides.length-1) heartBurst();
+    }
+}
+
+const noMessages=[
+ "Ek baar aur soch lo na 🥺 PLEASE",
+ "Aise na bolo na 🥺 PLEASE",
+ "Ghummi karaunga jaanu😚",
+ "Chijji bhi dilaunga na😋",
+ "Dil toot jaayega 💔 PLEASE🥺",
+ "Sach mein mana kar dogi? 🥺 PLEASEEEE"
+];
+let noIndex=0;
+
+function runAway(){
+    const btn=document.getElementById('noBtn');
+    const msg=document.getElementById('noMsg');
+    btn.style.transform=`translate(${Math.random()*200-100}px,${Math.random()*120-60}px)`;
+    msg.innerText=noMessages[noIndex];
+    noIndex=(noIndex+1)%noMessages.length;
+}
+
+/* Floating hearts */
+setInterval(()=>{
+    const h=document.createElement('div');
+    h.className='heart';
+    h.innerText=['🩷','💗','🫶'][Math.floor(Math.random()*3)];
+    h.style.left=Math.random()*100+'%';
+    h.style.fontSize=18+Math.random()*16+'px';
+    h.style.animationDuration=8+Math.random()*6+'s';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),14000);
+},1000);
+
+/* Heart burst */
+function heartBurst(){
+    for(let i=0;i<40;i++){
+        const h=document.createElement('div');
+        h.innerText='💖';
+        h.style.position='fixed';
+        h.style.left='50%';
+        h.style.top='50%';
+        h.style.fontSize='20px';
+        h.style.transform=`translate(-50%,-50%)`;
+        document.body.appendChild(h);
+
+        const angle=Math.random()*2*Math.PI;
+        const dist=100+Math.random()*120;
+
+        h.animate([
+            {transform:'translate(-50%,-50%)',opacity:1},
+            {transform:`translate(${Math.cos(angle)*dist}px,${Math.sin(angle)*dist}px)`,opacity:0}
+        ],{duration:1200,easing:'ease-out'});
+
+        setTimeout(()=>h.remove(),1200);
+    }
+}
+</script>
+
+</body>
+</html>
